@@ -1,4 +1,4 @@
-# Atlantic Resi – WordPress Security Scanner
+# WordPress Security Scanner
 
 A toolset for scanning Linux servers hosting WordPress installations for suspicious files, malware patterns, and security misconfigurations.
 
@@ -20,12 +20,12 @@ A toolset for scanning Linux servers hosting WordPress installations for suspici
 ./wordpress-scan.sh [-d directory] [-o report.txt] [-v] [directory]
 ```
 
-| Option | Description |
-|--------|-------------|
-| `-d` | Root directory to scan (default: `/var/www/html`) |
-| `-o` | Write report to file |
-| `-v` | Verbose – show matching code snippets for malware patterns |
-| `-h` | Show help |
+| Option | Description                                                |
+| ------ | ---------------------------------------------------------- |
+| `-d`   | Root directory to scan (default: `/var/www/html`)          |
+| `-o`   | Write report to file                                       |
+| `-v`   | Verbose – show matching code snippets for malware patterns |
+| `-h`   | Show help                                                  |
 
 **Examples:**
 
@@ -45,15 +45,15 @@ Expects `report.txt` in the current directory (from `-o report.txt`). Writes `re
 
 ## What the Scanner Detects
 
-| Check | Description |
-|-------|-------------|
-| 1 | PHP files in `wp-content/uploads` (should never exist) |
-| 2 | Files with suspicious names (c99, r57, shell, wso, b374k, etc.) |
-| 3 | PHP files containing malware patterns (`eval`, `base64_decode`, `shell_exec`, etc.) |
-| 4 | World-writable PHP files |
-| 5 | PHP files modified in the last 7 days |
-| 6 | Hidden PHP files (e.g. `.something.php`) |
-| 7 | Double extensions (e.g. `.php.jpg`, `.jpg.php`) |
+| Check | Description                                                                         |
+| ----- | ----------------------------------------------------------------------------------- |
+| 1     | PHP files in `wp-content/uploads` (should never exist)                              |
+| 2     | Files with suspicious names (c99, r57, shell, wso, b374k, etc.)                     |
+| 3     | PHP files containing malware patterns (`eval`, `base64_decode`, `shell_exec`, etc.) |
+| 4     | World-writable PHP files                                                            |
+| 5     | PHP files modified in the last 7 days                                               |
+| 6     | Hidden PHP files (e.g. `.something.php`)                                            |
+| 7     | Double extensions (e.g. `.php.jpg`, `.jpg.php`)                                     |
 
 ## Output
 
